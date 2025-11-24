@@ -1,6 +1,6 @@
 import { getJuego } from "./services/getJuegoService.js";
 import { getValoracion } from "./services/getValoracionService.js";
-
+import { getJuegosPorPlataforma } from "./services/getJuegosPorPlataformaService.js";
 
 let btnId = document.getElementById("btn-id");
 let btnPlataforma = document.getElementById("btn-plataforma");
@@ -30,6 +30,24 @@ function getValoracionById(id){
     });
 }
 
+function getJuegosByPlataforma(plataforma){
+    salida.innerHTML = "";
+    getJuegosPorPlataforma(plataforma).then((juegos)=> {
+        if(juegos.length == 0){
+            salida.innerText = "No hay juegos para esa plataforma";
+            return;
+        }
+        let tmp = document.createElement("UL");
+        for(let i = 0; i< juegos.length; i++){
+            let li = document.createElement("LI");
+            li.innerText = `[${(i+1)}] ${juegos[i].titulo} (${juegos[i].plataforma})`;
+            tmp.appendChild(li);
+        }
+
+        salida.appendChild(tmp);
+    });
+}
+
 btnId.addEventListener("click", ()=>{
     let id = Number(prompt("Introduce un ID"));
     getJuegoById(id);
@@ -37,6 +55,7 @@ btnId.addEventListener("click", ()=>{
 
 btnPlataforma.addEventListener("click", ()=>{
     let plataforma = prompt("Introduce una plataforma");
+    getJuegosByPlataforma(plataforma);
 });
 
 btnIdValoracion.addEventListener("click", ()=>{
