@@ -21,18 +21,20 @@ function getJuegoById(id){
 
 function getValoracionById(id){
     salida.innerHTML = "";
-    getValoracion(id).then((valoracion)=>{
+    Promise.all([getJuego(id),getValoracion(id)])
+    .then(([juego,valoracion])=>{
         let tmp = document.createElement("P");
-        tmp.innerText = `valoracion: ${valoracion}/10`;
+        tmp.innerText = `${juego.titulo} (${juego.plataforma})
+        valoracion: ${valoracion}/10`;
         salida.appendChild(tmp);
     }).catch((error)=>{
         salida.textContent = error;
     });
 }
 
-function getJuegosByPlataforma(plataforma){
+async function getJuegosByPlataforma(plataforma){
     salida.innerHTML = "";
-    getJuegosPorPlataforma(plataforma).then((juegos)=> {
+    let juegos = await getJuegosPorPlataforma(plataforma)
         if(juegos.length == 0){
             salida.innerText = "No hay juegos para esa plataforma";
             return;
@@ -45,7 +47,6 @@ function getJuegosByPlataforma(plataforma){
         }
 
         salida.appendChild(tmp);
-    });
 }
 
 btnId.addEventListener("click", ()=>{
